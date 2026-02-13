@@ -1,0 +1,9 @@
+torch
+torchvision
+datasets
+nltk
+pyyaml
+matplotlib
+seaborn
+tqdm
+scikit-learn
