@@ -4,7 +4,7 @@
 
 
 dataset:
-  train_size: 1000
+  train_size: 5000
   val_size: 100
   test_size: 100
   max_src_len: 50

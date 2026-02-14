@@ -1,38 +1,3 @@
-# import torch
-# import torch.nn as nn
-# import random
-
-# class Encoder(nn.Module):
-#     def __init__(self, vocab_size, emb_dim, hid_dim):
-#         super().__init__()
-#         self.embedding = nn.Embedding(vocab_size, emb_dim)
-#         self.lstm = nn.LSTM(emb_dim, hid_dim, batch_first=True)
-
-#     def forward(self, src):
-#         embedded = self.embedding(src)
-#         outputs, (hidden, cell) = self.lstm(embedded)
-#         return hidden, cell
-
-# class Decoder(nn.Module):
-#     def __init__(self, vocab_size, emb_dim, hid_dim):
-#         super().__init__()
-#         self.embedding = nn.Embedding(vocab_size, emb_dim)
-#         self.lstm = nn.LSTM(emb_dim, hid_dim, batch_first=True)
-#         self.fc = nn.Linear(hid_dim, vocab_size)
-
-#     def forward(self, input, hidden, cell):
-#         input = input.unsqueeze(1)
-#         embedded = self.embedding(input)
-#         output, (hidden, cell) = self.lstm(embedded, (hidden, cell))
-#         prediction = self.fc(output.squeeze(1))
-#         return prediction, hidden, cell
-
-
-
-
-
-
-
 
 
 
@@ -40,9 +5,9 @@ import torch
 import torch.nn as nn
 import random
 
-# -----------------------------
+
 # LSTM Encoder
-# -----------------------------
+
 class Encoder(nn.Module):
     def __init__(self, vocab_size, emb_dim, hid_dim, dropout=0.0):
         super().__init__()
@@ -55,9 +20,8 @@ class Encoder(nn.Module):
         outputs, (hidden, cell) = self.lstm(embedded)
         return hidden, cell
 
-# -----------------------------
 # LSTM Decoder
-# -----------------------------
+
 class Decoder(nn.Module):
     def __init__(self, vocab_size, emb_dim, hid_dim, dropout=0.0):
         super().__init__()
@@ -73,9 +37,7 @@ class Decoder(nn.Module):
         prediction = self.fc(output.squeeze(1))
         return prediction, hidden, cell
 
-# -----------------------------
-# LSTM Seq2Seq
-# -----------------------------
+
 class Seq2Seq(nn.Module):
     def __init__(self, encoder, decoder):
         super().__init__()
